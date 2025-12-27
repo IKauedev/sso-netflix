@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17.5-alpine3.22
+    container_name: postgres175
+    environment:
+      POSTGRES_DB: login_db
+      POSTGRES_USER: yu71
+      POSTGRES_PASSWORD: 53cret
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    #    healthcheck:
+    #      test: ["CMD-SHELL", "pg_isready -U postgres"]
+    #      interval: 10s
+    #      timeout: 5s
+    #      retries: 5
+    networks:
+      - auth-network
+
+volumes:
+  postgres_data:
+
+networks:
+  auth-network:
+    name: auth-network
+    driver: bridge
+
