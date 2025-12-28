@@ -57,7 +57,7 @@
 
         <!--Build-->
         <jjwt.version>0.11.5</jjwt.version>
-        <log4j.version>1.2.17</log4j.version>
+        <log4j2.version>2.24.3</log4j2.version>
         <swagger.version>3.0.0</swagger.version>
 
         <!--Sonar / Code Coverage-->
@@ -116,11 +116,21 @@
             <scope>test</scope>
         </dependency>
 
-        <!--Log4j-->
+        <!--Log4j2 (replacement for Log4j 1.x which has critical CVEs)-->
         <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-            <version>${log4j.version}</version>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>${log4j2.version}</version>
         </dependency>
 
         <!--Jwt-->
@@ -203,7 +213,7 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>23.0</version>
+            <version>33.4.0-jre</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
