@@ -114,7 +114,8 @@ public class UserService implements UserUseCase {
                 registerRequest.getEmail(),
                 registerRequest.getUsername(),
                 encodedPassword,
-                roles);
+                roles
+               );
     }
 
     /**
