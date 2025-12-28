@@ -1,6 +1,6 @@
 package com.microservices.netflix.auth.sso.application.dto.request;
 
-import com.microservices.netflix.auth.sso.validation.annotation.MatchPassword;
+import com.microservices.netflix.auth.sso.infrastructure.validation.annotation.MatchPassword;
 import jakarta.validation.constraints.NotBlank;
 
 @MatchPassword
@@ -70,3 +70,7 @@ public class PasswordResetRequest {
                 '}';
     }
 }
+
+
+
+

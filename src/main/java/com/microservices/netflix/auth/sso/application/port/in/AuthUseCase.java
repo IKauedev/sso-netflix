@@ -11,8 +11,8 @@ package com.microservices.netflix.auth.sso.application.port.in;
  * - {@link TokenManagementUseCase} for token refresh
  */
 public interface AuthUseCase extends
-        RegistrationUseCase,
-        AuthenticationUseCase,
-        PasswordManagementUseCase,
-        TokenManagementUseCase {
+                RegistrationUseCase,
+                AuthenticationUseCase,
+                PasswordManagementUseCase,
+                TokenManagementUseCase {
 }

@@ -1,8 +1,8 @@
 
 package com.microservices.netflix.auth.sso.infrastructure.repository;
 
-import com.microservices.netflix.auth.sso.domain.model.PasswordResetToken;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.token.PasswordResetToken;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -18,3 +18,7 @@ public interface PasswordResetTokenRepository extends JpaRepository<PasswordRese
     @Query("SELECT t FROM PASSWORD_RESET_TOKEN t WHERE t.active = true and t.user = :user")
     List<PasswordResetToken> findActiveTokensForUser(User user);
 }
+
+
+
+

@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.infrastructure.adapter;
 
 import com.microservices.netflix.auth.sso.domain.repository.IUserRepository;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import com.microservices.netflix.auth.sso.infrastructure.repository.UserRepository;
 import org.springframework.stereotype.Component;
 
@@ -51,3 +51,7 @@ public class UserRepositoryAdapter implements IUserRepository {
         return userRepository.findAll();
     }
 }
+
+
+
+

@@ -1,7 +1,7 @@
 
 package com.microservices.netflix.auth.sso.domain.event;
 
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import org.springframework.context.ApplicationEvent;
 
 public class OnUserAccountChangeEvent extends ApplicationEvent {
@@ -41,3 +41,7 @@ public class OnUserAccountChangeEvent extends ApplicationEvent {
         this.actionStatus = actionStatus;
     }
 }
+
+
+
+

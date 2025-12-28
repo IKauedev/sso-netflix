@@ -7,11 +7,11 @@ import com.microservices.netflix.auth.sso.application.port.in.PasswordManagement
 import com.microservices.netflix.auth.sso.application.port.in.PasswordResetTokenUseCase;
 import com.microservices.netflix.auth.sso.application.port.in.UserUseCase;
 import com.microservices.netflix.auth.sso.application.port.out.PasswordEncoderPort;
-import com.microservices.netflix.auth.sso.domain.exception.PasswordResetLinkException;
-import com.microservices.netflix.auth.sso.domain.exception.UpdatePasswordException;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
-import com.microservices.netflix.auth.sso.domain.model.PasswordResetToken;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.exception.auth.PasswordResetLinkException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UpdatePasswordException;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.model.token.PasswordResetToken;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -89,3 +89,7 @@ public class PasswordAppService implements PasswordManagementUseCase {
         return passwordEncoder.matches(password, currentUser.getPassword());
     }
 }
+
+
+
+

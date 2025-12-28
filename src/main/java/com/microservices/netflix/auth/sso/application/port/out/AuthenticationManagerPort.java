@@ -5,3 +5,7 @@ import org.springframework.security.core.Authentication;
 public interface AuthenticationManagerPort {
     Authentication authenticate(String username, String password);
 }
+
+
+
+

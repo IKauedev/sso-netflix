@@ -1,7 +1,7 @@
 
 package com.microservices.netflix.auth.sso.domain.event.listener;
 
-import com.microservices.netflix.auth.sso.core.cache.LoggedOutJwtTokenCache;
+import com.microservices.netflix.auth.sso.infrastructure.cache.LoggedOutJwtTokenCache;
 import com.microservices.netflix.auth.sso.domain.event.OnUserLogoutSuccessEvent;
 import com.microservices.netflix.auth.sso.application.dto.request.DeviceInfo;
 import org.slf4j.Logger;
@@ -28,3 +28,7 @@ public class OnUserLogoutSuccessEventListener implements ApplicationListener<OnU
         }
     }
 }
+
+
+
+

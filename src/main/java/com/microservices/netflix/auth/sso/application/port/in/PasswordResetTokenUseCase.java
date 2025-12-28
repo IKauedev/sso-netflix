@@ -1,8 +1,8 @@
 package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.application.dto.request.PasswordResetRequest;
-import com.microservices.netflix.auth.sso.domain.model.PasswordResetToken;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.token.PasswordResetToken;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 
 import java.util.Optional;
 
@@ -26,3 +26,7 @@ public interface PasswordResetTokenUseCase {
      */
     PasswordResetToken getValidToken(PasswordResetRequest request);
 }
+
+
+
+

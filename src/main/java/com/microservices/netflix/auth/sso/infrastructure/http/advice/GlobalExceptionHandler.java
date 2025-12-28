@@ -1,18 +1,18 @@
 package com.microservices.netflix.auth.sso.infrastructure.http.advice;
 
 import com.microservices.netflix.auth.sso.application.dto.response.ApiResponse;
-import com.microservices.netflix.auth.sso.domain.exception.BadRequestException;
-import com.microservices.netflix.auth.sso.domain.exception.DomainException;
-import com.microservices.netflix.auth.sso.domain.exception.InvalidTokenRequestException;
-import com.microservices.netflix.auth.sso.domain.exception.PasswordResetException;
-import com.microservices.netflix.auth.sso.domain.exception.PasswordResetLinkException;
-import com.microservices.netflix.auth.sso.domain.exception.ResourceAlreadyInUseException;
-import com.microservices.netflix.auth.sso.domain.exception.ResourceNotFoundException;
-import com.microservices.netflix.auth.sso.domain.exception.TokenRefreshException;
-import com.microservices.netflix.auth.sso.domain.exception.UpdatePasswordException;
-import com.microservices.netflix.auth.sso.domain.exception.UserLoginException;
-import com.microservices.netflix.auth.sso.domain.exception.UserLogoutException;
-import com.microservices.netflix.auth.sso.domain.exception.UserRegistrationException;
+import com.microservices.netflix.auth.sso.domain.exception.base.BadRequestException;
+import com.microservices.netflix.auth.sso.domain.exception.base.DomainException;
+import com.microservices.netflix.auth.sso.domain.exception.token.InvalidTokenRequestException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.PasswordResetException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.PasswordResetLinkException;
+import com.microservices.netflix.auth.sso.domain.exception.resource.ResourceAlreadyInUseException;
+import com.microservices.netflix.auth.sso.domain.exception.resource.ResourceNotFoundException;
+import com.microservices.netflix.auth.sso.domain.exception.token.TokenRefreshException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UpdatePasswordException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UserLoginException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UserLogoutException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UserRegistrationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -173,3 +173,7 @@ public class GlobalExceptionHandler {
         }
     }
 }
+
+
+
+

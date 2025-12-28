@@ -8,8 +8,8 @@ import com.microservices.netflix.auth.sso.application.port.in.PasswordManagement
 import com.microservices.netflix.auth.sso.application.port.in.UserUseCase;
 import com.microservices.netflix.auth.sso.domain.event.OnUserAccountChangeEvent;
 import com.microservices.netflix.auth.sso.domain.event.OnUserLogoutSuccessEvent;
-import com.microservices.netflix.auth.sso.domain.exception.UpdatePasswordException;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UpdatePasswordException;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
 import com.microservices.netflix.auth.sso.infrastructure.http.annotation.CurrentUser;
 import com.microservices.netflix.auth.sso.infrastructure.http.mapper.UserMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -103,3 +103,7 @@ public class UserController {
         return ResponseEntity.ok(new ApiResponse(true, "Log out successful"));
     }
 }
+
+
+
+

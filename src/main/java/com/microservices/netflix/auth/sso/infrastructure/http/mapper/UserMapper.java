@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.infrastructure.http.mapper;
 
 import com.microservices.netflix.auth.sso.application.dto.response.UserResponse;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 
 /**
  * Mapper for converting domain User to response DTOs
@@ -28,3 +28,7 @@ public final class UserMapper {
         return response;
     }
 }
+
+
+
+

@@ -1,8 +1,8 @@
 package com.microservices.netflix.auth.sso.infrastructure.adapter;
 
 import com.microservices.netflix.auth.sso.domain.repository.IPasswordResetTokenRepository;
-import com.microservices.netflix.auth.sso.domain.model.PasswordResetToken;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.token.PasswordResetToken;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import com.microservices.netflix.auth.sso.infrastructure.repository.PasswordResetTokenRepository;
 import org.springframework.stereotype.Component;
 
@@ -33,3 +33,7 @@ public class PasswordResetTokenRepositoryAdapter implements IPasswordResetTokenR
         return repository.save(token);
     }
 }
+
+
+
+

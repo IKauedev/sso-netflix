@@ -8,3 +8,7 @@ import java.io.IOException;
 public interface MailNotificationPort {
     void sendEmailVerification(String confirmationUrl, String recipientAddress) throws IOException, MessagingException, TemplateException;
 }
+
+
+
+

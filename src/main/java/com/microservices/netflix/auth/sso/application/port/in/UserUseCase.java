@@ -2,8 +2,8 @@ package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.application.dto.request.LogOutRequest;
 import com.microservices.netflix.auth.sso.application.dto.request.RegistrationRequest;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 
 import java.util.Optional;
 
@@ -52,3 +52,7 @@ public interface UserUseCase {
      */
     void logoutUser(CustomUserDetails currentUser, LogOutRequest logOutRequest);
 }
+
+
+
+

@@ -8,42 +8,59 @@ Este projeto segue os princípios de **Domain-Driven Design (DDD)** combinados c
 
 ```
 com.microservices.netflix.auth.sso/
-├── application/           # Camada de Aplicação
-│   ├── dto/               # Data Transfer Objects
-│   │   ├── request/       # DTOs de entrada (requests)
-│   │   └── response/      # DTOs de saída (responses)
-│   ├── port/              # Portas (interfaces)
-│   │   ├── in/            # Portas de entrada (Use Cases)
-│   │   └── out/           # Portas de saída (para infraestrutura)
-│   └── service/           # Serviços de Aplicação
+├── application/                    # Camada de Aplicação
+│   ├── dto/                        # Data Transfer Objects
+│   │   ├── request/                # DTOs de entrada (requests)
+│   │   └── response/               # DTOs de saída (responses)
+│   ├── port/                       # Portas (interfaces)
+│   │   ├── in/                     # Portas de entrada (Use Cases)
+│   │   └── out/                    # Portas de saída (para infraestrutura)
+│   └── service/                    # Serviços de Aplicação
 │
-├── domain/                # Camada de Domínio (núcleo)
-│   ├── event/             # Eventos de Domínio
-│   │   └── listener/      # Listeners de eventos
-│   ├── exception/         # Exceções de Domínio
-│   ├── model/             # Entidades, Value Objects, Aggregates
-│   │   ├── audit/         # Classes de auditoria
-│   │   └── token/         # Tokens (EmailVerification, Refresh)
-│   ├── repository/        # Interfaces de Repositório (contratos)
-│   └── service/           # Serviços de Domínio
+├── domain/                         # Camada de Domínio (núcleo)
+│   ├── event/                      # Eventos de Domínio
+│   │   └── listener/               # Listeners de eventos
+│   ├── exception/                  # Exceções de Domínio
+│   │   ├── auth/                   # Exceções de autenticação
+│   │   ├── base/                   # Exceções base
+│   │   ├── mail/                   # Exceções de email
+│   │   ├── resource/               # Exceções de recursos
+│   │   └── token/                  # Exceções de tokens
+│   ├── model/                      # Entidades, Value Objects, Aggregates
+│   │   ├── audit/                  # Classes de auditoria (DateAudit)
+│   │   ├── device/                 # Dispositivos (DeviceType, UserDevice)
+│   │   ├── mail/                   # Email (Mail)
+│   │   ├── token/                  # Tokens (EmailVerification, Refresh, PasswordReset)
+│   │   └── user/                   # Usuário (User, Role, RoleName, CustomUserDetails)
+│   ├── repository/                 # Interfaces de Repositório (contratos)
+│   └── service/                    # Serviços de Domínio
+│       ├── device/                 # Serviços de dispositivo
+│       │   ├── port/               # Interfaces
+│       │   └── impl/               # Implementações
+│       ├── mail/                   # Serviços de email
+│       ├── token/                  # Serviços de token
+│       │   ├── port/               # Interfaces
+│       │   └── impl/               # Implementações
+│       └── user/                   # Serviços de usuário
+│           ├── port/               # Interfaces
+│           └── impl/               # Implementações
 │
-├── infrastructure/        # Camada de Infraestrutura
-│   ├── adapter/           # Adaptadores de portas
-│   ├── cache/             # Implementações de cache
-│   ├── config/            # Configurações Spring
-│   ├── persistence/       # Repositórios JPA
-│   └── security/          # Componentes de segurança
+├── infrastructure/                 # Camada de Infraestrutura
+│   ├── adapter/                    # Adaptadores de portas
+│   ├── cache/                      # Implementações de cache (LoggedOutJwtTokenCache)
+│   ├── config/                     # Configurações Spring (Audit, JPA, Mail, Swagger, Security)
+│   ├── http/                       # Camada HTTP
+│   │   ├── advice/                 # Exception Handlers globais
+│   │   ├── annotation/             # Anotações customizadas (@CurrentUser)
+│   │   ├── controller/             # Controllers REST
+│   │   └── mapper/                 # Mapeadores DTO <-> Domain
+│   ├── repository/                 # Repositórios JPA
+│   ├── security/                   # Componentes de segurança (JWT, Filters, Adapters)
+│   └── validation/                 # Validadores customizados
+│       ├── annotation/             # Anotações (@MatchPassword, @NullOrNotBlank)
+│       └── validator/              # Implementações de validadores
 │
-├── interfaces/            # Camada de Interface (apresentação)
-│   └── rest/              # API REST
-│       ├── advice/        # Exception Handlers globais
-│       ├── annotation/    # Anotações customizadas
-│       ├── controller/    # Controllers REST
-│       └── mapper/        # Mapeadores DTO <-> Domain
-│
-└── validation/            # Validadores customizados
-    ├── annotation/        # Anotações de validação
-    └── validator/         # Implementações de validadores
+└── util/                           # Utilitários
 ```
 
 ## Camadas e Responsabilidades

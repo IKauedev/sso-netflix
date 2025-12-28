@@ -15,16 +15,16 @@ import com.microservices.netflix.auth.sso.domain.event.OnGenerateResetLinkEvent;
 import com.microservices.netflix.auth.sso.domain.event.OnRegenerateEmailVerificationEvent;
 import com.microservices.netflix.auth.sso.domain.event.OnUserAccountChangeEvent;
 import com.microservices.netflix.auth.sso.domain.event.OnUserRegistrationCompleteEvent;
-import com.microservices.netflix.auth.sso.domain.exception.InvalidTokenRequestException;
-import com.microservices.netflix.auth.sso.domain.exception.PasswordResetException;
-import com.microservices.netflix.auth.sso.domain.exception.PasswordResetLinkException;
-import com.microservices.netflix.auth.sso.domain.exception.TokenRefreshException;
-import com.microservices.netflix.auth.sso.domain.exception.UserLoginException;
-import com.microservices.netflix.auth.sso.domain.exception.UserRegistrationException;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.exception.token.InvalidTokenRequestException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.PasswordResetException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.PasswordResetLinkException;
+import com.microservices.netflix.auth.sso.domain.exception.token.TokenRefreshException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UserLoginException;
+import com.microservices.netflix.auth.sso.domain.exception.auth.UserRegistrationException;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
 import com.microservices.netflix.auth.sso.domain.model.token.EmailVerificationToken;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
-import com.microservices.netflix.auth.sso.core.security.JwtTokenProvider;
+import com.microservices.netflix.auth.sso.infrastructure.security.JwtTokenProvider;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -220,3 +220,7 @@ public class AuthController {
                         "Unexpected error during token refresh. Please logout and login again."));
     }
 }
+
+
+
+

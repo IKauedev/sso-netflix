@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.application.dto.request.LoginRequest;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
 import org.springframework.security.core.Authentication;
 
@@ -28,3 +28,7 @@ public interface AuthenticationUseCase {
     Optional<RefreshToken> createAndPersistRefreshTokenForDevice(Authentication authentication,
             LoginRequest loginRequest);
 }
+
+
+
+

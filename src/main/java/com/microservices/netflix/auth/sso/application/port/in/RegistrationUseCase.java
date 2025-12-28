@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.application.dto.request.RegistrationRequest;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import com.microservices.netflix.auth.sso.domain.model.token.EmailVerificationToken;
 
 import java.util.Optional;
@@ -36,3 +36,7 @@ public interface RegistrationUseCase {
      */
     Optional<EmailVerificationToken> recreateRegistrationToken(String existingToken);
 }
+
+
+
+

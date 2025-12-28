@@ -7,9 +7,9 @@ import com.microservices.netflix.auth.sso.application.port.in.RefreshTokenUseCas
 import com.microservices.netflix.auth.sso.application.port.in.UserDeviceUseCase;
 import com.microservices.netflix.auth.sso.application.port.out.AuthenticationManagerPort;
 import com.microservices.netflix.auth.sso.application.port.out.TokenProviderPort;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
-import com.microservices.netflix.auth.sso.domain.model.User;
-import com.microservices.netflix.auth.sso.domain.model.UserDevice;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
+import com.microservices.netflix.auth.sso.domain.model.device.UserDevice;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -80,3 +80,7 @@ public class AuthenticationAppService implements AuthenticationUseCase {
         return Optional.ofNullable(refreshToken);
     }
 }
+
+
+
+

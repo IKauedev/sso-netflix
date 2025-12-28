@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.infrastructure.adapter;
 
-import com.microservices.netflix.auth.sso.domain.model.Role;
-import com.microservices.netflix.auth.sso.domain.model.RoleName;
+import com.microservices.netflix.auth.sso.domain.model.user.Role;
+import com.microservices.netflix.auth.sso.domain.model.user.RoleName;
 import com.microservices.netflix.auth.sso.domain.repository.IRoleRepository;
 import com.microservices.netflix.auth.sso.infrastructure.repository.RoleRepository;
 import org.springframework.stereotype.Component;
@@ -28,3 +28,7 @@ public class RoleRepositoryAdapter implements IRoleRepository {
         return roleRepository.findByRole(roleName);
     }
 }
+
+
+
+

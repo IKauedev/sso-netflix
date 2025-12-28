@@ -1,0 +1,668 @@
+{
+  "info": {
+    "_postman_id": "netflix-sso-api-collection",
+    "name": "Netflix SSO API",
+    "description": "Collection completa da API de SSO (Single Sign-On) do Netflix Microservices.\n\nEsta collection contém todos os endpoints de autenticação e gerenciamento de usuários.\n\n## Ambientes Disponíveis:\n- **DEV**: Ambiente de desenvolvimento local\n- **Homologação**: Ambiente de homologação/staging\n- **Produção**: Ambiente de produção\n\n## Fluxo de Autenticação:\n1. Registrar usuário (`/api/auth/register`)\n2. Confirmar email (`/api/auth/registrationConfirmation`)\n3. Fazer login (`/api/auth/login`)\n4. Usar o token JWT retornado nas requisições autenticadas\n5. Renovar token quando expirar (`/api/auth/refresh`)\n6. Fazer logout (`/api/user/logout`)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{BASE_URL}}",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth - Endpoints Públicos",
+      "description": "Endpoints de autenticação que não requerem login prévio.",
+      "item": [
+        {
+          "name": "Verificar Email em Uso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/checkEmailInUse?email=usuario@exemplo.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "checkEmailInUse"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "usuario@exemplo.com",
+                  "description": "Email para verificar se está em uso"
+                }
+              ]
+            },
+            "description": "Verifica se um endereço de email já está sendo utilizado no sistema."
+          },
+          "response": [
+            {
+              "name": "Email Disponível",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/checkEmailInUse?email=novo@exemplo.com"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"false\"\n}"
+            },
+            {
+              "name": "Email em Uso",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/checkEmailInUse?email=existente@exemplo.com"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"true\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Verificar Username em Uso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/checkUsernameInUse?username=meuusuario",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "checkUsernameInUse"],
+              "query": [
+                {
+                  "key": "username",
+                  "value": "meuusuario",
+                  "description": "Username para verificar se está em uso"
+                }
+              ]
+            },
+            "description": "Verifica se um nome de usuário já está sendo utilizado no sistema."
+          },
+          "response": [
+            {
+              "name": "Username Disponível",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/checkUsernameInUse?username=novousuario"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"false\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar Usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"SenhaSegura123!\",\n    \"username\": \"meuusuario\",\n    \"registerAsAdmin\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Registra um novo usuário no sistema. Após o registro, um email de verificação será enviado.\n\n**Campos obrigatórios:**\n- `email`: Email do usuário (deve ser único)\n- `password`: Senha do usuário\n- `registerAsAdmin`: Boolean indicando se deve ser registrado como admin\n\n**Campo opcional:**\n- `username`: Nome de usuário (se não preenchido, pode ser gerado a partir do email)"
+          },
+          "response": [
+            {
+              "name": "Registro Bem Sucedido",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"SenhaSegura123!\",\n    \"username\": \"meuusuario\",\n    \"registerAsAdmin\": false\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"User registered successfully. Check your email for verification\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has tokens\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('accessToken');",
+                  "    pm.expect(jsonData).to.have.property('refreshToken');",
+                  "});",
+                  "",
+                  "// Salvar tokens automaticamente",
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"accessToken\", jsonData.accessToken);",
+                  "    pm.collectionVariables.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    console.log(\"Tokens salvos com sucesso!\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"SenhaSegura123!\",\n    \"deviceInfo\": {\n        \"deviceId\": \"device-unique-id-123\",\n        \"deviceType\": \"DEVICE_TYPE_ANDROID\",\n        \"notificationToken\": \"fcm-notification-token\"\n    }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Autentica o usuário no sistema e retorna os tokens JWT.\n\n**Campos obrigatórios:**\n- `email`: Email do usuário\n- `password`: Senha do usuário\n- `deviceInfo`: Informações do dispositivo\n  - `deviceId`: ID único do dispositivo\n  - `deviceType`: Tipo do dispositivo (`DEVICE_TYPE_ANDROID` ou `DEVICE_TYPE_IOS`)\n  - `notificationToken`: Token para notificações push (opcional)\n\n**Resposta:**\n- `accessToken`: Token JWT para autenticação\n- `refreshToken`: Token para renovar o access token\n- `expiryDuration`: Tempo de expiração do token em milissegundos"
+          },
+          "response": [
+            {
+              "name": "Login Bem Sucedido",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"SenhaSegura123!\",\n    \"deviceInfo\": {\n        \"deviceId\": \"device-unique-id-123\",\n        \"deviceType\": \"DEVICE_TYPE_ANDROID\",\n        \"notificationToken\": \"fcm-notification-token\"\n    }\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"accessToken\": \"eyJhbGciOiJIUzUxMiJ9...\",\n    \"refreshToken\": \"d7c7f4e8-a9b1-4c2d-...\",\n    \"tokenType\": \"Bearer\",\n    \"expiryDuration\": 900000\n}"
+            }
+          ]
+        },
+        {
+          "name": "Confirmar Registro (Email)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registrationConfirmation?token=seu-token-de-verificacao",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "registrationConfirmation"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "seu-token-de-verificacao",
+                  "description": "Token de verificação enviado por email"
+                }
+              ]
+            },
+            "description": "Confirma o registro do usuário através do token enviado por email."
+          },
+          "response": [
+            {
+              "name": "Verificação Bem Sucedida",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/registrationConfirmation?token=valid-token"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"User verified successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Reenviar Token de Registro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/resendRegistrationToken?token=token-anterior-expirado",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "resendRegistrationToken"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "token-anterior-expirado",
+                  "description": "Token anterior que foi enviado (mesmo expirado)"
+                }
+              ]
+            },
+            "description": "Reenvia o email de verificação com um novo token atualizado."
+          },
+          "response": [
+            {
+              "name": "Reenvio Bem Sucedido",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/resendRegistrationToken?token=expired-token"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"Email verification resent successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Solicitar Link Reset de Senha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"usuario@exemplo.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/password/resetlink",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "password", "resetlink"]
+            },
+            "description": "Solicita o envio de um link para reset de senha por email.\n\n**Campo obrigatório:**\n- `email`: Email do usuário cadastrado"
+          },
+          "response": [
+            {
+              "name": "Link Enviado",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"usuario@exemplo.com\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"Password reset link sent successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Resetar Senha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"NovaSenhaSegura123!\",\n    \"confirmPassword\": \"NovaSenhaSegura123!\",\n    \"token\": \"token-recebido-por-email\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/password/reset",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "password", "reset"]
+            },
+            "description": "Reseta a senha do usuário usando o token recebido por email.\n\n**Campos obrigatórios:**\n- `email`: Email do usuário\n- `password`: Nova senha\n- `confirmPassword`: Confirmação da nova senha (deve ser igual)\n- `token`: Token recebido por email"
+          },
+          "response": [
+            {
+              "name": "Senha Resetada",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"usuario@exemplo.com\",\n    \"password\": \"NovaSenhaSegura123!\",\n    \"confirmPassword\": \"NovaSenhaSegura123!\",\n    \"token\": \"valid-reset-token\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"Password changed successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Atualizar tokens automaticamente",
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"accessToken\", jsonData.accessToken);",
+                  "    if (jsonData.refreshToken) {",
+                  "        pm.collectionVariables.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    }",
+                  "    console.log(\"Access Token atualizado com sucesso!\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "refresh"]
+            },
+            "description": "Renova o token JWT usando o refresh token.\n\n**Campo obrigatório:**\n- `refreshToken`: Token de refresh obtido no login"
+          },
+          "response": [
+            {
+              "name": "Token Renovado",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"refreshToken\": \"d7c7f4e8-a9b1-4c2d-...\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"accessToken\": \"eyJhbGciOiJIUzUxMiJ9...novo...\",\n    \"refreshToken\": \"d7c7f4e8-a9b1-4c2d-...\",\n    \"tokenType\": \"Bearer\",\n    \"expiryDuration\": 900000\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User - Endpoints Autenticados",
+      "description": "Endpoints que requerem autenticação JWT. O token é enviado automaticamente no header Authorization.",
+      "item": [
+        {
+          "name": "Obter Perfil do Usuário",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "me"]
+            },
+            "description": "Retorna o perfil do usuário autenticado.\n\n**Requer:** Role `USER`\n\n**Headers necessários:**\n- `Authorization: Bearer {accessToken}`"
+          },
+          "response": [
+            {
+              "name": "Perfil Retornado",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/user/me"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"id\": 1,\n    \"email\": \"usuario@exemplo.com\",\n    \"username\": \"meuusuario\",\n    \"active\": true,\n    \"emailVerified\": true,\n    \"roles\": [\"ROLE_USER\"]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar Admins",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user/admins",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "admins"]
+            },
+            "description": "Retorna informações sobre os administradores configurados.\n\n**Requer:** Role `ADMIN`\n\n**Headers necessários:**\n- `Authorization: Bearer {accessToken}`"
+          },
+          "response": [
+            {
+              "name": "Acesso Admin",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/user/admins"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "\"Hello. This is about admins\""
+            }
+          ]
+        },
+        {
+          "name": "Atualizar Senha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"oldPassword\": \"SenhaAtual123!\",\n    \"newPassword\": \"NovaSenha456!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/password/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "password", "update"]
+            },
+            "description": "Permite ao usuário autenticado alterar sua senha.\n\n**Requer:** Role `USER`\n\n**Campos obrigatórios:**\n- `oldPassword`: Senha atual\n- `newPassword`: Nova senha"
+          },
+          "response": [
+            {
+              "name": "Senha Atualizada",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"oldPassword\": \"SenhaAtual123!\",\n    \"newPassword\": \"NovaSenha456!\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"Password changed successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Limpar tokens após logout",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"accessToken\", \"\");",
+                  "    pm.collectionVariables.set(\"refreshToken\", \"\");",
+                  "    console.log(\"Tokens limpos após logout!\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"deviceInfo\": {\n        \"deviceId\": \"device-unique-id-123\",\n        \"deviceType\": \"DEVICE_TYPE_ANDROID\",\n        \"notificationToken\": \"fcm-notification-token\"\n    }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "logout"]
+            },
+            "description": "Efetua o logout do usuário e invalida os refresh tokens associados ao dispositivo.\n\n**Campos obrigatórios:**\n- `deviceInfo`: Informações do dispositivo\n  - `deviceId`: ID único do dispositivo\n  - `deviceType`: Tipo do dispositivo (`DEVICE_TYPE_ANDROID` ou `DEVICE_TYPE_IOS`)\n  - `notificationToken`: Token para notificações push (opcional)"
+          },
+          "response": [
+            {
+              "name": "Logout Bem Sucedido",
+              "originalRequest": {
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"deviceInfo\": {\n        \"deviceId\": \"device-unique-id-123\",\n        \"deviceType\": \"DEVICE_TYPE_ANDROID\",\n        \"notificationToken\": \"fcm-notification-token\"\n    }\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n    \"success\": true,\n    \"data\": \"Log out successful\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health & Documentation",
+      "description": "Endpoints de saúde e documentação da API.",
+      "item": [
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui",
+              "host": ["{{baseUrl}}"],
+              "path": ["swagger-ui"]
+            },
+            "description": "Acessa a documentação Swagger UI da API.\n\n**Nota:** Este endpoint abre uma página HTML, melhor visualizado no navegador."
+          },
+          "response": []
+        },
+        {
+          "name": "OpenAPI Spec (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": ["{{baseUrl}}"],
+              "path": ["v3", "api-docs"]
+            },
+            "description": "Retorna a especificação OpenAPI da API em formato JSON."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

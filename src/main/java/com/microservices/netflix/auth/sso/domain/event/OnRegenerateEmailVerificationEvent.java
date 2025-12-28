@@ -1,7 +1,7 @@
 
 package com.microservices.netflix.auth.sso.domain.event;
 
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import com.microservices.netflix.auth.sso.domain.model.token.EmailVerificationToken;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -43,3 +43,7 @@ public class OnRegenerateEmailVerificationEvent extends ApplicationEvent {
         this.token = token;
     }
 }
+
+
+
+

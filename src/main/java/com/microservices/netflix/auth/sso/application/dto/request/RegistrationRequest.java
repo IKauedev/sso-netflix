@@ -1,6 +1,6 @@
 package com.microservices.netflix.auth.sso.application.dto.request;
 
-import com.microservices.netflix.auth.sso.validation.annotation.NullOrNotBlank;
+import com.microservices.netflix.auth.sso.infrastructure.validation.annotation.NullOrNotBlank;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -70,3 +70,7 @@ public class RegistrationRequest {
                 '}';
     }
 }
+
+
+
+

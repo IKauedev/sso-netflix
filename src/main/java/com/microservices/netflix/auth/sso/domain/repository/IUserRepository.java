@@ -1,6 +1,6 @@
 package com.microservices.netflix.auth.sso.domain.repository;
 
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import java.util.Optional;
 import java.util.Collection;
 
@@ -13,3 +13,7 @@ public interface IUserRepository {
     User save(User user);
     Collection<User> findAll();
 }
+
+
+
+

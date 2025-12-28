@@ -4,8 +4,8 @@ package com.microservices.netflix.auth.sso.domain.event.listener;
 import com.microservices.netflix.auth.sso.application.port.out.MailNotificationPort;
 import com.microservices.netflix.auth.sso.application.port.in.EmailVerificationTokenUseCase;
 import com.microservices.netflix.auth.sso.domain.event.OnUserRegistrationCompleteEvent;
-import com.microservices.netflix.auth.sso.domain.model.User;
-import com.microservices.netflix.auth.sso.domain.exception.MailSendException;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
+import com.microservices.netflix.auth.sso.domain.exception.mail.MailSendException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationListener;
@@ -58,3 +58,7 @@ public class OnUserRegistrationCompleteListener implements ApplicationListener<O
         }
     }
 }
+
+
+
+

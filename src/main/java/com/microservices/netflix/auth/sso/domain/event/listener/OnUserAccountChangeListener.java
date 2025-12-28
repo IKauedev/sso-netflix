@@ -2,9 +2,9 @@
 package com.microservices.netflix.auth.sso.domain.event.listener;
 
 import com.microservices.netflix.auth.sso.domain.event.OnUserAccountChangeEvent;
-import com.microservices.netflix.auth.sso.domain.model.User;
-import com.microservices.netflix.auth.sso.domain.exception.MailSendException;
-import com.microservices.netflix.auth.sso.domain.service.MailService;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
+import com.microservices.netflix.auth.sso.domain.exception.mail.MailSendException;
+import com.microservices.netflix.auth.sso.domain.service.mail.MailService;
 import freemarker.template.TemplateException;
 import jakarta.mail.MessagingException;
 import org.slf4j.Logger;
@@ -52,3 +52,7 @@ public class OnUserAccountChangeListener implements ApplicationListener<OnUserAc
         }
     }
 }
+
+
+
+

@@ -1,7 +1,7 @@
 
 package com.microservices.netflix.auth.sso.infrastructure.repository;
 
-import com.microservices.netflix.auth.sso.domain.model.UserDevice;
+import com.microservices.netflix.auth.sso.domain.model.device.UserDevice;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -16,3 +16,7 @@ public interface UserDeviceRepository extends JpaRepository<UserDevice, Long> {
 
     Optional<UserDevice> findByUserIdAndDeviceId(Long userId, String userDeviceId);
 }
+
+
+
+

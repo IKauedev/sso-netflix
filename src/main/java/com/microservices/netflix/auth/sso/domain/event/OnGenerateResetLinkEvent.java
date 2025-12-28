@@ -1,7 +1,7 @@
 
 package com.microservices.netflix.auth.sso.domain.event;
 
-import com.microservices.netflix.auth.sso.domain.model.PasswordResetToken;
+import com.microservices.netflix.auth.sso.domain.model.token.PasswordResetToken;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -34,3 +34,7 @@ public class OnGenerateResetLinkEvent extends ApplicationEvent {
     }
 
 }
+
+
+
+

@@ -1,7 +1,7 @@
 package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.domain.model.token.EmailVerificationToken;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 
 import java.util.Optional;
 
@@ -40,3 +40,7 @@ public interface EmailVerificationTokenUseCase {
      */
     EmailVerificationToken save(EmailVerificationToken token);
 }
+
+
+
+

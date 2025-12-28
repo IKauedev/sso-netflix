@@ -1,8 +1,8 @@
 package com.microservices.netflix.auth.sso.application.port.in;
 
 import com.microservices.netflix.auth.sso.application.dto.request.DeviceInfo;
-import com.microservices.netflix.auth.sso.domain.model.User;
-import com.microservices.netflix.auth.sso.domain.model.UserDevice;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
+import com.microservices.netflix.auth.sso.domain.model.device.UserDevice;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
 
 import java.util.Optional;
@@ -37,3 +37,7 @@ public interface UserDeviceUseCase {
      */
     void verifyRefreshAvailability(RefreshToken refreshToken);
 }
+
+
+
+

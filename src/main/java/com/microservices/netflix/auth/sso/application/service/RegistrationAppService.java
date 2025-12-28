@@ -4,9 +4,9 @@ import com.microservices.netflix.auth.sso.application.dto.request.RegistrationRe
 import com.microservices.netflix.auth.sso.application.port.in.EmailVerificationTokenUseCase;
 import com.microservices.netflix.auth.sso.application.port.in.RegistrationUseCase;
 import com.microservices.netflix.auth.sso.application.port.in.UserUseCase;
-import com.microservices.netflix.auth.sso.domain.exception.ResourceAlreadyInUseException;
-import com.microservices.netflix.auth.sso.domain.exception.ResourceNotFoundException;
-import com.microservices.netflix.auth.sso.domain.model.User;
+import com.microservices.netflix.auth.sso.domain.exception.resource.ResourceAlreadyInUseException;
+import com.microservices.netflix.auth.sso.domain.exception.resource.ResourceNotFoundException;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import com.microservices.netflix.auth.sso.domain.model.token.EmailVerificationToken;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -89,3 +89,7 @@ public class RegistrationAppService implements RegistrationUseCase {
                 emailVerificationTokenService.updateExistingTokenWithNameAndExpiry(emailVerificationToken));
     }
 }
+
+
+
+

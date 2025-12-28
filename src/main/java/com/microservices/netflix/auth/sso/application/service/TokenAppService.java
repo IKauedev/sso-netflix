@@ -5,9 +5,9 @@ import com.microservices.netflix.auth.sso.application.port.in.RefreshTokenUseCas
 import com.microservices.netflix.auth.sso.application.port.in.TokenManagementUseCase;
 import com.microservices.netflix.auth.sso.application.port.in.UserDeviceUseCase;
 import com.microservices.netflix.auth.sso.application.port.out.TokenProviderPort;
-import com.microservices.netflix.auth.sso.domain.exception.TokenRefreshException;
-import com.microservices.netflix.auth.sso.domain.model.CustomUserDetails;
-import com.microservices.netflix.auth.sso.domain.model.UserDevice;
+import com.microservices.netflix.auth.sso.domain.exception.token.TokenRefreshException;
+import com.microservices.netflix.auth.sso.domain.model.user.CustomUserDetails;
+import com.microservices.netflix.auth.sso.domain.model.device.UserDevice;
 import com.microservices.netflix.auth.sso.domain.model.token.RefreshToken;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -57,3 +57,7 @@ public class TokenAppService implements TokenManagementUseCase {
                         "Missing refresh token in database. Please login again"));
     }
 }
+
+
+
+

@@ -1,9 +1,8 @@
 
 package com.microservices.netflix.auth.sso.domain.model.token;
 
-import com.microservices.netflix.auth.sso.domain.model.TokenStatus;
-import com.microservices.netflix.auth.sso.domain.model.User;
 import com.microservices.netflix.auth.sso.domain.model.audit.DateAudit;
+import com.microservices.netflix.auth.sso.domain.model.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
