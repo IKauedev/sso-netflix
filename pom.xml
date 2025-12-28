@@ -57,7 +57,7 @@
 
         <!--Build-->
         <jjwt.version>0.11.5</jjwt.version>
-        <log4j2.version>2.24.3</log4j2.version>
+        <log4j2.version>2.25.3</log4j2.version>
         <swagger.version>3.0.0</swagger.version>
 
         <!--Sonar / Code Coverage-->
