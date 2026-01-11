@@ -3,14 +3,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.accolite.pru.health</groupId>
+    <groupId>com.microservices.netflix</groupId>
     <artifactId>AuthApp</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>AuthApp</name>
-    <description>Demo project for Spring Boot</description>
-    <url>https://github.com/isopropylcyanide/Jwt-Spring-Security-JPA</url>
+    <description></description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -21,10 +20,10 @@
 
     <developers>
         <developer>
-            <name>Aman Garg</name>
-            <email>amangargcse@outlook.com</email>
+            <name>IKauêdev</name>
+            <email>ikauedeveveloper@gmail.com</email>
             <timezone>5</timezone>
-            <id>isopropylcyanide</id>
+            <id>ikauedev</id>
         </developer>
     </developers>
 
@@ -35,19 +34,6 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
-
-    <scm>
-        <developerConnection>scm:git:git@github.com:isopropylcyanide/Jwt-Spring-Security-JPA.git
-        </developerConnection>
-        <connection>scm:git@github.com:isopropylcyanide/Jwt-Spring-Security-JPA.git</connection>
-        <url>https://github.com/isopropylcyanide/Jwt-Spring-Security-JPA/tree/master</url>
-        <tag>HEAD</tag>
-    </scm>
-
-    <issueManagement>
-        <system>GitHub Issues</system>
-        <url>https://github.com/isopropylcyanide/Jwt-Spring-Security-JPA/issues</url>
-    </issueManagement>
 
     <properties>
         <!--Build-->
@@ -282,5 +268,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
